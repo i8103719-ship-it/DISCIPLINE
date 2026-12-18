@@ -1,540 +1,125 @@
-/* ==========================================================
-   DISCIPLINE — Minimal Dark + Modern Tech
-   ========================================================== */
-
-/* ---------- Переменные ---------- */
-:root {
-  /* Цвета */
-  --bg: #08090D;
-  --surface: #0F1117;
-  --surface-2: #151821;
-  --border: #1E222C;
-
-  --text: #FFFFFF;
-  --text-secondary: #8A8F9C;
-  --text-muted: #5A5F6B;
-
-  --accent: #FF6A1A;
-  --accent-soft: rgba(255, 106, 26, 0.14);
-
-  /* Размеры */
-  --header-h: 56px;
-  --nav-h: 64px;
-  --radius: 14px;
-
-  /* Safe area (вырезы, жесты Android) */
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
-
-  /* Шрифты */
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-}
-
-/* ---------- Сброс ---------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html,
-body {
-  height: 100%;
-  width: 100%;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.5;
-  overflow: hidden;
-  overscroll-behavior: none;
-  -webkit-text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-button {
-  font-family: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  cursor: pointer;
-  -webkit-user-select: none;
-  user-select: none;
-  touch-action: manipulation;
-}
-
-/* ---------- Каркас приложения ---------- */
-.app {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 100%;
-  background: var(--bg);
-}
-
-/* ---------- Верхняя панель ---------- */
-.app-header {
-  flex: 0 0 auto;
-  padding-top: var(--safe-top);
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-
-.app-header__inner {
-  height: var(--header-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 calc(20px + var(--safe-right)) 0 calc(20px + var(--safe-left));
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.app-logo {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  color: var(--text);
-}
-
-.app-logo::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 10px;
-  border-radius: 2px;
-  background: var(--accent);
-  vertical-align: middle;
-}
-
-.app-header__title {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--text-secondary);
-}
-
-/* ---------- Контент ---------- */
-.app-content {
-  flex: 1 1 auto;
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.screen {
-  display: none;
-  height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  padding-left: var(--safe-left);
-  padding-right: var(--safe-right);
-}
-
-.screen.is-active {
-  display: block;
-}
-
-.screen__inner {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 28px 20px 32px;
-}
-
-.screen__title {
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-
-.screen__title::after {
-  content: "";
-  display: block;
-  width: 36px;
-  height: 3px;
-  margin-top: 12px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.screen__text {
-  margin-top: 16px;
-  font-size: 15px;
-  color: var(--text-secondary);
-}
-
-/* ==========================================================
-   HOME
-   ========================================================== */
-
-.screen--home {
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 42%, rgba(255, 106, 26, 0.05), transparent 70%),
-    var(--bg);
-}
-
-.screen--home.is-active {
-  display: flex;
-  flex-direction: column;
-}
-
-.home {
-  flex: 1 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(20px, 4vh, 44px);
-  padding-top: 16px;
-  padding-bottom: 24px;
-}
-
-/* ---------- Огонь ---------- */
-.fire {
-  --fire-w: clamp(150px, min(56vw, 34vh), 360px);
-  position: relative;
-  width: var(--fire-w);
-  aspect-ratio: 240 / 320;
-  flex: 0 0 auto;
-}
-
-.fire__glow {
-  position: absolute;
-  inset: -30% -55%;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 106, 26, 0.30),
-    rgba(255, 106, 26, 0.10) 55%,
-    transparent 78%
-  );
-  pointer-events: none;
-  animation: glow-pulse 3.4s ease-in-out infinite alternate;
-}
-
-.fire__floor {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: -4%;
-  height: 8%;
-  border-radius: 50%;
-  background: rgba(255, 106, 26, 0.35);
-  filter: blur(14px);
-  pointer-events: none;
-  animation: floor-pulse 3.4s ease-in-out infinite alternate;
-}
-
-.fire__svg {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 0 16px rgba(255, 106, 26, 0.45));
-}
-
-.flame {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  will-change: transform;
-}
-
-.flame--outer {
-  animation: flame-outer 3.6s ease-in-out infinite;
-}
-
-.flame--mid {
-  animation: flame-mid 2.7s ease-in-out infinite;
-}
-
-.flame--core {
-  animation: flame-core 2.1s ease-in-out infinite;
-}
-
-/* ---------- Искры ---------- */
-.ember {
-  position: absolute;
-  left: var(--x);
-  bottom: 30%;
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: #FFA24A;
-  box-shadow: 0 0 8px 1px rgba(255, 140, 50, 0.8);
-  opacity: 0;
-  pointer-events: none;
-  animation: ember-rise var(--d) ease-out infinite;
-  animation-delay: var(--delay);
-}
-
-/* ---------- Серия ---------- */
-.streak {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.streak__value {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.28em;
-  font-size: clamp(38px, 11vw, 64px);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  color: var(--text);
-}
-
-.streak__number {
-  color: var(--text);
-}
-
-.streak__unit {
-  color: var(--accent);
-}
-
-.streak__label {
-  margin-top: 14px;
-  font-size: clamp(11px, 3vw, 14px);
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  color: var(--text-secondary);
-  padding-left: 0.32em; /* компенсация letter-spacing для центровки */
-}
-
-/* ---------- Ключевые кадры ---------- */
-@keyframes flame-outer {
-  0%, 100% { transform: scale(1, 1) skewX(0deg); }
-  25%      { transform: scale(0.97, 1.04) skewX(-1.6deg); }
-  50%      { transform: scale(1.02, 0.97) skewX(1deg); }
-  75%      { transform: scale(0.985, 1.035) skewX(1.8deg); }
-}
-
-@keyframes flame-mid {
-  0%, 100% { transform: scale(1, 1) skewX(0deg); }
-  30%      { transform: scale(1.03, 0.96) skewX(1.8deg); }
-  60%      { transform: scale(0.97, 1.05) skewX(-2deg); }
-}
-
-@keyframes flame-core {
-  0%, 100% { transform: scale(1, 1); opacity: 0.95; }
-  35%      { transform: scale(0.94, 1.08); opacity: 1; }
-  70%      { transform: scale(1.05, 0.95); opacity: 0.9; }
-}
-
-@keyframes glow-pulse {
-  0%   { opacity: 0.7; transform: scale(0.96); }
-  100% { opacity: 1;   transform: scale(1.04); }
-}
-
-@keyframes floor-pulse {
-  0%   { opacity: 0.6; }
-  100% { opacity: 1; }
-}
-
-@keyframes ember-rise {
-  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
-  12%  { opacity: 0.9; }
-  100% { transform: translate(var(--dx), -34vh) scale(0.3); opacity: 0; }
-}
-
-/* ---------- Нижняя навигация ---------- */
-.bottom-nav {
-  flex: 0 0 auto;
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  padding-bottom: var(--safe-bottom);
-}
-
-.bottom-nav__inner {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-around;
-  height: var(--nav-h);
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 calc(8px + var(--safe-right)) 0 calc(8px + var(--safe-left));
-}
-
-.nav-item {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 0;
-  color: var(--text-muted);
-  transition: color 0.15s ease;
-}
-
-.nav-item__icon {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.nav-item__label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.nav-item:active {
-  color: var(--text-secondary);
-}
-
-.nav-item.is-active {
-  color: var(--accent);
-}
-
-/* ---------- Планшеты (Xiaomi Pad 7 и подобные) ---------- */
-@media (min-width: 600px) {
-  :root {
-    --header-h: 64px;
-    --nav-h: 72px;
-  }
-
-  .app-logo {
-    font-size: 17px;
-  }
-
-  .app-header__title {
-    font-size: 13px;
-  }
-
-  .screen__inner {
-    padding: 40px 32px 48px;
-  }
-
-  .screen__title {
-    font-size: 36px;
-  }
-
-  .screen__text {
-    font-size: 17px;
-  }
-
-  .nav-item__icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .nav-item__label {
-    font-size: 11px;
-  }
-
-  .fire {
-    --fire-w: clamp(220px, min(44vw, 40vh), 420px);
-  }
-
-  .streak__value {
-    font-size: clamp(56px, 8vw, 88px);
-  }
-
-  .streak__label {
-    font-size: clamp(14px, 1.8vw, 18px);
-  }
-}
-
-@media (min-width: 900px) {
-  .screen__inner {
-    padding: 48px 40px 56px;
-  }
-}
-
-/* ---------- Ландшафт: огонь слева, серия справа ---------- */
-@media (orientation: landscape) and (min-width: 700px) {
-  .home {
-    flex-direction: row;
-    gap: clamp(32px, 8vw, 120px);
-  }
-
-  .fire {
-    --fire-w: clamp(180px, min(26vw, 46vh), 380px);
-  }
-
-  .streak {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .streak__value {
-    font-size: clamp(48px, 7vw, 96px);
-  }
-
-  .ember {
-    animation-name: ember-rise-land;
-  }
-
-  @keyframes ember-rise-land {
-    0%   { transform: translate(0, 0) scale(1); opacity: 0; }
-    12%  { opacity: 0.9; }
-    100% { transform: translate(var(--dx), -30vh) scale(0.3); opacity: 0; }
-  }
-}
-
-/* ---------- Ландшафт на телефоне ---------- */
-@media (max-height: 480px) and (orientation: landscape) {
-  :root {
-    --header-h: 44px;
-    --nav-h: 52px;
-  }
-
-  .nav-item {
-    flex-direction: row;
-    gap: 8px;
-  }
-
-  .nav-item__icon {
-    width: 20px;
-    height: 20px;
-  }
-
-  .screen__inner {
-    padding: 20px 20px 24px;
-  }
-
-  .fire {
-    --fire-w: clamp(110px, min(22vw, 44vh), 200px);
-  }
-
-  .streak__value {
-    font-size: clamp(32px, 6vw, 48px);
-  }
-
-  .streak__label {
-    margin-top: 8px;
-  }
-}
-
-/* ---------- Уменьшение анимации по настройке системы ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .flame,
-  .fire__glow,
-  .fire__floor {
-    animation: none;
-  }
-
-  .ember {
-    display: none;
-  }
-}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#08090D" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>DISCIPLINE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Верхняя панель -->
+    <header class="app-header">
+      <div class="app-header__inner">
+        <span class="app-logo">DISCIPLINE</span>
+        <span class="app-header__title" id="screenTitle">HOME</span>
+      </div>
+    </header>
+
+    <!-- Основная область с экранами -->
+    <main class="app-content" id="content">
+
+      <!-- ========== HOME ========== -->
+      <section class="screen screen--home is-active" id="screen-home" data-screen="home">
+        <div class="screen__inner home">
+
+          <!-- Огонь: свечение (CSS) + пламя и искры (Canvas) -->
+          <div class="fire" id="fire" aria-hidden="true">
+            <div class="fire__glow" id="fireGlow"></div>
+            <div class="fire__floor" id="fireFloor"></div>
+            <canvas class="fire__canvas" id="fireCanvas"></canvas>
+          </div>
+
+          <div class="streak">
+            <div class="streak__value">
+              <span class="streak__number" id="streakCount">24</span>
+              <span class="streak__unit" id="streakUnit">DAYS</span>
+            </div>
+            <div class="streak__label">YOUR STREAK</div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="screen" id="screen-planner" data-screen="planner">
+        <div class="screen__inner">
+          <h1 class="screen__title">PLANNER</h1>
+          <p class="screen__text">Раздел в разработке</p>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-streaks" data-screen="streaks">
+        <div class="screen__inner">
+          <h1 class="screen__title">STREAKS</h1>
+          <p class="screen__text">Раздел в разработке</p>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-stats" data-screen="stats">
+        <div class="screen__inner">
+          <h1 class="screen__title">STATS</h1>
+          <p class="screen__text">Раздел в разработке</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Нижняя навигация -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Основная навигация">
+      <div class="bottom-nav__inner">
+
+        <button class="nav-item is-active" type="button" data-target="home" aria-label="HOME">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 11.5 12 4l9 7.5" />
+            <path d="M5.5 10v9.5h13V10" />
+          </svg>
+          <span class="nav-item__label">HOME</span>
+        </button>
+
+        <button class="nav-item" type="button" data-target="planner" aria-label="PLANNER">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+            <path d="M3.5 10h17" />
+            <path d="M8 3v4M16 3v4" />
+          </svg>
+          <span class="nav-item__label">PLANNER</span>
+        </button>
+
+        <button class="nav-item" type="button" data-target="streaks" aria-label="STREAKS">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3c.5 3-1.5 4.5-3 6.5S7 13.5 8 16.5c.8 2.3 2.7 3.5 4 3.5 3 0 5-2.2 5-5.2 0-2-1-3.3-2-4.6-.7 1-1.5 1.5-2.3 1.5C13.5 9.5 13.5 6 12 3Z" />
+          </svg>
+          <span class="nav-item__label">STREAKS</span>
+        </button>
+
+        <button class="nav-item" type="button" data-target="stats" aria-label="STATS">
+          <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 20V12" />
+            <path d="M12 20V5" />
+            <path d="M19 20v-9" />
+          </svg>
+          <span class="nav-item__label">STATS</span>
+        </button>
+
+      </div>
+    </nav>
+
+  </div>
+
+  <!--
+    Capacitor: позже здесь можно подключить capacitor.js
+    (после выполнения npx cap add android и сборки в папку www).
+    Сейчас скрипт работает и как обычная веб-страница.
+  -->
+  <script src="script.js"></script>
+</body>
+</html>
