@@ -583,3 +583,281 @@ button {
     transition: none;
   }
 }
+
+/* ==========================================================
+   STREAKS
+   ========================================================== */
+
+.streaks__sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Заголовок и кнопка (+) ---------- */
+.streaks__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.streaks__add {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 106, 26, 0.45);
+  transition: transform 0.2s cubic-bezier(0.22, 0.8, 0.3, 1),
+    background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.streaks__add svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.streaks__add:active {
+  transform: scale(0.92);
+  color: var(--bg);
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(255, 106, 26, 0.5);
+}
+
+/* ---------- Список ---------- */
+.streaks__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* ---------- Карточка серии ---------- */
+.streak-card {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Плавное появление карточек по очереди.
+   Анимация перезапускается при каждом открытии вкладки,
+   т.к. экран переключается через display: none → block. */
+.screen--streaks.is-active .streak-card {
+  animation: streak-card-in 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  animation-delay: calc(0.08s + var(--i, 0) * 0.08s);
+}
+
+@keyframes streak-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.streak-card:active {
+  transform: scale(0.985);
+  border-color: rgba(255, 106, 26, 0.35);
+}
+
+.streak-card__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Пламя */
+.streak-card__flame {
+  position: relative;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 50px;
+}
+
+.streak-card__flame::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 106, 26, 0.28),
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.streak-card__flame svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: streak-flicker 1.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -0.4s);
+}
+
+@keyframes streak-flicker {
+  0%   { transform: scale(1, 1) rotate(-1.5deg); }
+  100% { transform: scale(0.94, 1.07) rotate(1.5deg); }
+}
+
+/* Название и расписание */
+.streak-card__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.streak-card__name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.streak-card__schedule {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Количество дней */
+.streak-card__count {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+}
+
+.streak-card__num {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.streak-card__unit {
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  padding-left: 0.2em;
+}
+
+/* Расписание по дням недели */
+.streak-card__days {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.streak-card__day {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.streak-card__day.is-on {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(255, 106, 26, 0.4);
+}
+
+/* ---------- STREAKS: планшеты ---------- */
+@media (min-width: 600px) {
+  .streaks__head {
+    margin-bottom: 28px;
+  }
+
+  .streaks__add {
+    width: 52px;
+    height: 52px;
+  }
+
+  .streaks__add svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .streaks__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .streak-card {
+    padding: 20px;
+  }
+
+  .streak-card__flame {
+    width: 48px;
+    height: 60px;
+  }
+
+  .streak-card__name {
+    font-size: 19px;
+  }
+
+  .streak-card__num {
+    font-size: 36px;
+  }
+
+  .streak-card__day {
+    height: 30px;
+    font-size: 12px;
+  }
+}
+
+/* ---------- STREAKS: ландшафт на телефоне ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .streaks__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen--streaks.is-active .streak-card,
+  .streak-card__flame svg {
+    animation: none;
+  }
+
+  .streak-card,
+  .streaks__add {
+    transition: none;
+  }
+}
