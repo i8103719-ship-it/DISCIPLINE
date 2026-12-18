@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
   <title>DISCIPLINE</title>
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <div class="app" id="app">
@@ -128,13 +128,141 @@
         </div>
       </section>
 
-      <section class="screen" id="screen-planner" data-screen="planner">
-        <div class="screen__inner">
-          <h1 class="screen__title">PLANNER</h1>
-          <p class="screen__text">Раздел в разработке</p>
+      <!-- ========== PLANNER ========== -->
+      <section class="screen screen--planner" id="screen-planner" data-screen="planner">
+        <div class="screen__inner planner">
+
+          <!-- Заголовок + кнопка добавления -->
+          <div class="planner__head">
+            <h1 class="screen__title">MY DAY</h1>
+            <button class="planner__add" type="button" aria-label="Добавить задачу">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Выбор даты -->
+          <div class="planner__date">
+            <div class="planner__date-label">
+              <span id="plannerDateLabel">FRIDAY · 18 DECEMBER</span>
+              <span class="planner__today" id="plannerToday">TODAY</span>
+            </div>
+            <div class="planner__week" id="plannerWeek" role="list" aria-label="Выбор даты">
+              <button class="planner-day" type="button" role="listitem"
+                data-label="MONDAY · 14 DECEMBER"
+                aria-pressed="false" aria-label="Monday, 14 декабря">
+                <span class="planner-day__wd">MON</span>
+                <span class="planner-day__num">14</span>
+              </button>
+              <button class="planner-day" type="button" role="listitem"
+                data-label="TUESDAY · 15 DECEMBER"
+                aria-pressed="false" aria-label="Tuesday, 15 декабря">
+                <span class="planner-day__wd">TUE</span>
+                <span class="planner-day__num">15</span>
+              </button>
+              <button class="planner-day" type="button" role="listitem"
+                data-label="WEDNESDAY · 16 DECEMBER"
+                aria-pressed="false" aria-label="Wednesday, 16 декабря">
+                <span class="planner-day__wd">WED</span>
+                <span class="planner-day__num">16</span>
+              </button>
+              <button class="planner-day" type="button" role="listitem"
+                data-label="THURSDAY · 17 DECEMBER"
+                aria-pressed="false" aria-label="Thursday, 17 декабря">
+                <span class="planner-day__wd">THU</span>
+                <span class="planner-day__num">17</span>
+              </button>
+              <button class="planner-day is-selected is-today" type="button" role="listitem"
+                data-label="FRIDAY · 18 DECEMBER" data-today="true"
+                aria-pressed="true" aria-label="Friday, 18 декабря">
+                <span class="planner-day__wd">FRI</span>
+                <span class="planner-day__num">18</span>
+              </button>
+              <button class="planner-day" type="button" role="listitem"
+                data-label="SATURDAY · 19 DECEMBER"
+                aria-pressed="false" aria-label="Saturday, 19 декабря">
+                <span class="planner-day__wd">SAT</span>
+                <span class="planner-day__num">19</span>
+              </button>
+              <button class="planner-day" type="button" role="listitem"
+                data-label="SUNDAY · 20 DECEMBER"
+                aria-pressed="false" aria-label="Sunday, 20 декабря">
+                <span class="planner-day__wd">SUN</span>
+                <span class="planner-day__num">20</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Индикатор выполнения -->
+          <div class="planner__summary">
+            <div class="planner__count">
+              <span class="planner__done" id="plannerDone">1</span><span class="planner__sep">/</span><span class="planner__total" id="plannerTotal">4</span>
+            </div>
+            <div class="planner__summary-side">
+              <span class="planner__summary-label">COMPLETED</span>
+              <div class="planner__bar" aria-hidden="true">
+                <div class="planner__bar-fill" id="plannerBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Задачи -->
+          <div class="planner__body" id="plannerBody">
+
+            <h2 class="planner__group">SCHEDULED</h2>
+            <ul class="planner__list">
+              <li class="task" style="--i: 0;">
+                <label class="task__row">
+                  <input class="task__input" type="checkbox" checked />
+                  <span class="task__box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" /></svg>
+                  </span>
+                  <span class="task__title">English</span>
+                  <span class="task__time">08:00</span>
+                </label>
+              </li>
+              <li class="task" style="--i: 1;">
+                <label class="task__row">
+                  <input class="task__input" type="checkbox" />
+                  <span class="task__box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" /></svg>
+                  </span>
+                  <span class="task__title">Workout</span>
+                  <span class="task__time">12:00</span>
+                </label>
+              </li>
+              <li class="task" style="--i: 2;">
+                <label class="task__row">
+                  <input class="task__input" type="checkbox" />
+                  <span class="task__box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" /></svg>
+                  </span>
+                  <span class="task__title">Work on project</span>
+                  <span class="task__time">18:00</span>
+                </label>
+              </li>
+            </ul>
+
+            <h2 class="planner__group">ANYTIME</h2>
+            <ul class="planner__list">
+              <li class="task" style="--i: 3;">
+                <label class="task__row">
+                  <input class="task__input" type="checkbox" />
+                  <span class="task__box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" /></svg>
+                  </span>
+                  <span class="task__title">Read 10 pages</span>
+                </label>
+              </li>
+            </ul>
+
+          </div>
+
         </div>
       </section>
 
+      <!-- ========== STREAKS ========== -->
       <section class="screen screen--streaks" id="screen-streaks" data-screen="streaks">
         <div class="screen__inner streaks">
 
@@ -181,102 +309,107 @@
 
           <!-- Список серий -->
           <div class="streaks__list">
-          <article class="streak-card" style="--i: 0;">
-            <div class="streak-card__top">
-              <div class="streak-card__flame" aria-hidden="true">
-                <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+
+            <article class="streak-card" style="--i: 0;">
+              <div class="streak-card__top">
+                <div class="streak-card__flame" aria-hidden="true">
+                  <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+                </div>
+                <div class="streak-card__info">
+                  <h2 class="streak-card__name">20 Push-ups</h2>
+                  <p class="streak-card__schedule">Every day</p>
+                </div>
+                <div class="streak-card__count">
+                  <span class="streak-card__num">12</span>
+                  <span class="streak-card__unit">DAYS</span>
+                </div>
               </div>
-              <div class="streak-card__info">
-                <h2 class="streak-card__name">20 Push-ups</h2>
-                <p class="streak-card__schedule">Every day</p>
+              <ul class="streak-card__days" aria-label="Расписание выполнения">
+                <li class="streak-card__day is-on" title="Понедельник">M</li>
+                <li class="streak-card__day is-on" title="Вторник">T</li>
+                <li class="streak-card__day is-on" title="Среда">W</li>
+                <li class="streak-card__day is-on" title="Четверг">T</li>
+                <li class="streak-card__day is-on" title="Пятница">F</li>
+                <li class="streak-card__day is-on" title="Суббота">S</li>
+                <li class="streak-card__day is-on" title="Воскресенье">S</li>
+              </ul>
+            </article>
+
+            <article class="streak-card" style="--i: 1;">
+              <div class="streak-card__top">
+                <div class="streak-card__flame" aria-hidden="true">
+                  <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+                </div>
+                <div class="streak-card__info">
+                  <h2 class="streak-card__name">English</h2>
+                  <p class="streak-card__schedule">Mon · Wed · Fri</p>
+                </div>
+                <div class="streak-card__count">
+                  <span class="streak-card__num">8</span>
+                  <span class="streak-card__unit">DAYS</span>
+                </div>
               </div>
-              <div class="streak-card__count">
-                <span class="streak-card__num">12</span>
-                <span class="streak-card__unit">DAYS</span>
+              <ul class="streak-card__days" aria-label="Расписание выполнения">
+                <li class="streak-card__day is-on" title="Понедельник">M</li>
+                <li class="streak-card__day" title="Вторник">T</li>
+                <li class="streak-card__day is-on" title="Среда">W</li>
+                <li class="streak-card__day" title="Четверг">T</li>
+                <li class="streak-card__day is-on" title="Пятница">F</li>
+                <li class="streak-card__day" title="Суббота">S</li>
+                <li class="streak-card__day" title="Воскресенье">S</li>
+              </ul>
+            </article>
+
+            <article class="streak-card" style="--i: 2;">
+              <div class="streak-card__top">
+                <div class="streak-card__flame" aria-hidden="true">
+                  <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+                </div>
+                <div class="streak-card__info">
+                  <h2 class="streak-card__name">No TikTok</h2>
+                  <p class="streak-card__schedule">Every day</p>
+                </div>
+                <div class="streak-card__count">
+                  <span class="streak-card__num">24</span>
+                  <span class="streak-card__unit">DAYS</span>
+                </div>
               </div>
-            </div>
-            <ul class="streak-card__days" aria-label="Расписание выполнения">
-              <li class="streak-card__day is-on" title="Понедельник">M</li>
-              <li class="streak-card__day is-on" title="Вторник">T</li>
-              <li class="streak-card__day is-on" title="Среда">W</li>
-              <li class="streak-card__day is-on" title="Четверг">T</li>
-              <li class="streak-card__day is-on" title="Пятница">F</li>
-              <li class="streak-card__day is-on" title="Суббота">S</li>
-              <li class="streak-card__day is-on" title="Воскресенье">S</li>
-            </ul>
-          </article>
-          <article class="streak-card" style="--i: 1;">
-            <div class="streak-card__top">
-              <div class="streak-card__flame" aria-hidden="true">
-                <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+              <ul class="streak-card__days" aria-label="Расписание выполнения">
+                <li class="streak-card__day is-on" title="Понедельник">M</li>
+                <li class="streak-card__day is-on" title="Вторник">T</li>
+                <li class="streak-card__day is-on" title="Среда">W</li>
+                <li class="streak-card__day is-on" title="Четверг">T</li>
+                <li class="streak-card__day is-on" title="Пятница">F</li>
+                <li class="streak-card__day is-on" title="Суббота">S</li>
+                <li class="streak-card__day is-on" title="Воскресенье">S</li>
+              </ul>
+            </article>
+
+            <article class="streak-card" style="--i: 3;">
+              <div class="streak-card__top">
+                <div class="streak-card__flame" aria-hidden="true">
+                  <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+                </div>
+                <div class="streak-card__info">
+                  <h2 class="streak-card__name">Reading</h2>
+                  <p class="streak-card__schedule">Mon – Fri</p>
+                </div>
+                <div class="streak-card__count">
+                  <span class="streak-card__num">5</span>
+                  <span class="streak-card__unit">DAYS</span>
+                </div>
               </div>
-              <div class="streak-card__info">
-                <h2 class="streak-card__name">English</h2>
-                <p class="streak-card__schedule">Mon · Wed · Fri</p>
-              </div>
-              <div class="streak-card__count">
-                <span class="streak-card__num">8</span>
-                <span class="streak-card__unit">DAYS</span>
-              </div>
-            </div>
-            <ul class="streak-card__days" aria-label="Расписание выполнения">
-              <li class="streak-card__day is-on" title="Понедельник">M</li>
-              <li class="streak-card__day" title="Вторник">T</li>
-              <li class="streak-card__day is-on" title="Среда">W</li>
-              <li class="streak-card__day" title="Четверг">T</li>
-              <li class="streak-card__day is-on" title="Пятница">F</li>
-              <li class="streak-card__day" title="Суббота">S</li>
-              <li class="streak-card__day" title="Воскресенье">S</li>
-            </ul>
-          </article>
-          <article class="streak-card" style="--i: 2;">
-            <div class="streak-card__top">
-              <div class="streak-card__flame" aria-hidden="true">
-                <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
-              </div>
-              <div class="streak-card__info">
-                <h2 class="streak-card__name">No TikTok</h2>
-                <p class="streak-card__schedule">Every day</p>
-              </div>
-              <div class="streak-card__count">
-                <span class="streak-card__num">24</span>
-                <span class="streak-card__unit">DAYS</span>
-              </div>
-            </div>
-            <ul class="streak-card__days" aria-label="Расписание выполнения">
-              <li class="streak-card__day is-on" title="Понедельник">M</li>
-              <li class="streak-card__day is-on" title="Вторник">T</li>
-              <li class="streak-card__day is-on" title="Среда">W</li>
-              <li class="streak-card__day is-on" title="Четверг">T</li>
-              <li class="streak-card__day is-on" title="Пятница">F</li>
-              <li class="streak-card__day is-on" title="Суббота">S</li>
-              <li class="streak-card__day is-on" title="Воскресенье">S</li>
-            </ul>
-          </article>
-          <article class="streak-card" style="--i: 3;">
-            <div class="streak-card__top">
-              <div class="streak-card__flame" aria-hidden="true">
-                <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
-              </div>
-              <div class="streak-card__info">
-                <h2 class="streak-card__name">Reading</h2>
-                <p class="streak-card__schedule">Mon – Fri</p>
-              </div>
-              <div class="streak-card__count">
-                <span class="streak-card__num">5</span>
-                <span class="streak-card__unit">DAYS</span>
-              </div>
-            </div>
-            <ul class="streak-card__days" aria-label="Расписание выполнения">
-              <li class="streak-card__day is-on" title="Понедельник">M</li>
-              <li class="streak-card__day is-on" title="Вторник">T</li>
-              <li class="streak-card__day is-on" title="Среда">W</li>
-              <li class="streak-card__day is-on" title="Четверг">T</li>
-              <li class="streak-card__day is-on" title="Пятница">F</li>
-              <li class="streak-card__day" title="Суббота">S</li>
-              <li class="streak-card__day" title="Воскресенье">S</li>
-            </ul>
-          </article>
+              <ul class="streak-card__days" aria-label="Расписание выполнения">
+                <li class="streak-card__day is-on" title="Понедельник">M</li>
+                <li class="streak-card__day is-on" title="Вторник">T</li>
+                <li class="streak-card__day is-on" title="Среда">W</li>
+                <li class="streak-card__day is-on" title="Четверг">T</li>
+                <li class="streak-card__day is-on" title="Пятница">F</li>
+                <li class="streak-card__day" title="Суббота">S</li>
+                <li class="streak-card__day" title="Воскресенье">S</li>
+              </ul>
+            </article>
+
           </div>
 
         </div>
@@ -304,40 +437,4 @@
         </button>
 
         <button class="nav-item" type="button" data-target="planner" aria-label="PLANNER">
-          <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-            <path d="M3.5 10h17" />
-            <path d="M8 3v4M16 3v4" />
-          </svg>
-          <span class="nav-item__label">PLANNER</span>
-        </button>
-
-        <button class="nav-item" type="button" data-target="streaks" aria-label="STREAKS">
-          <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3c.5 3-1.5 4.5-3 6.5S7 13.5 8 16.5c.8 2.3 2.7 3.5 4 3.5 3 0 5-2.2 5-5.2 0-2-1-3.3-2-4.6-.7 1-1.5 1.5-2.3 1.5C13.5 9.5 13.5 6 12 3Z" />
-          </svg>
-          <span class="nav-item__label">STREAKS</span>
-        </button>
-
-        <button class="nav-item" type="button" data-target="stats" aria-label="STATS">
-          <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 20V12" />
-            <path d="M12 20V5" />
-            <path d="M19 20v-9" />
-          </svg>
-          <span class="nav-item__label">STATS</span>
-        </button>
-
-      </div>
-    </nav>
-
-  </div>
-
-  <!--
-    Capacitor: позже здесь можно подключить capacitor.js
-    (после выполнения npx cap add android и сборки в папку www).
-    Сейчас скрипт работает и как обычная веб-страница.
-  -->
-  <script src="script.js?v=4"></script>
-</body>
-</html>
+          <svg class="nav-item__icon" viewB
