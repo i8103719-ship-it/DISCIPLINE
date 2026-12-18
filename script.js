@@ -126,6 +126,69 @@
     });
   }
 
+  /* ---------- PLANNER: только визуальная часть ---------- */
+  // Галочки, счётчик и выбор даты работают без сохранения данных.
+  function initPlanner() {
+    var root = document.getElementById("screen-planner");
+    if (!root) {
+      return;
+    }
+
+    var checks = root.querySelectorAll(".task__input");
+    var doneEl = document.getElementById("plannerDone");
+    var totalEl = document.getElementById("plannerTotal");
+    var barEl = document.getElementById("plannerBar");
+    var labelEl = document.getElementById("plannerDateLabel");
+    var todayEl = document.getElementById("plannerToday");
+    var bodyEl = document.getElementById("plannerBody");
+    var dayBtns = root.querySelectorAll(".planner-day");
+
+    function updateProgress() {
+      var total = checks.length;
+      var done = 0;
+      checks.forEach(function (c) {
+        if (c.checked) {
+          done += 1;
+        }
+      });
+      if (doneEl) { doneEl.textContent = String(done); }
+      if (totalEl) { totalEl.textContent = String(total); }
+      if (barEl) {
+        barEl.style.width = (total ? (done / total) * 100 : 0) + "%";
+      }
+    }
+
+    checks.forEach(function (c) {
+      c.addEventListener("change", updateProgress);
+    });
+
+    dayBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.classList.contains("is-selected")) {
+          return;
+        }
+        dayBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (labelEl) { labelEl.textContent = btn.dataset.label || ""; }
+        if (todayEl) {
+          todayEl.classList.toggle("is-visible", btn.dataset.today === "true");
+        }
+        // Повторное плавное появление списка
+        if (bodyEl) {
+          bodyEl.classList.remove("is-replay");
+          void bodyEl.offsetWidth;
+          bodyEl.classList.add("is-replay");
+        }
+      });
+    });
+
+    if (todayEl) { todayEl.classList.add("is-visible"); }
+    updateProgress();
+  }
+
   /* ---------- Capacitor (заготовка) ---------- */
   // Когда добавите Capacitor, здесь можно будет подключить:
   //  - кнопку «Назад» Android (App.addListener("backButton", ...))
@@ -145,6 +208,7 @@
     initPlatform();
     initNavigation();
     renderStreak(TEST_STREAK_DAYS);
+    initPlanner();
     showScreen(DEFAULT_SCREEN, false);
   }
 
