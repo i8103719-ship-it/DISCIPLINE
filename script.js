@@ -1,6 +1,7 @@
 /* ==========================================================
    DISCIPLINE — базовая логика каркаса
-   Только переключение экранов через нижнюю навигацию.
+   Переключение экранов через нижнюю навигацию
+   и вывод тестовой серии на экране HOME.
    ========================================================== */
 
 (function () {
@@ -16,10 +17,26 @@
 
   var DEFAULT_SCREEN = "home";
 
+  /* ---------- Тестовые данные ---------- */
+  // Временное значение. Позже серия будет приходить из механики серий.
+  var TEST_STREAK_DAYS = 24;
+
   /* ---------- Элементы ---------- */
   var navItems = document.querySelectorAll(".nav-item");
   var screens = document.querySelectorAll(".screen");
   var screenTitle = document.getElementById("screenTitle");
+  var streakCount = document.getElementById("streakCount");
+  var streakUnit = document.getElementById("streakUnit");
+
+  /* ---------- HOME: отображение серии ---------- */
+  function renderStreak(days) {
+    if (streakCount) {
+      streakCount.textContent = String(days);
+    }
+    if (streakUnit) {
+      streakUnit.textContent = days === 1 ? "DAY" : "DAYS";
+    }
+  }
 
   /* ---------- Переключение экрана ---------- */
   function showScreen(name) {
@@ -79,6 +96,7 @@
   function init() {
     initPlatform();
     initNavigation();
+    renderStreak(TEST_STREAK_DAYS);
     showScreen(DEFAULT_SCREEN);
   }
 
