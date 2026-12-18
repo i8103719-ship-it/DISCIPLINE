@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
   <title>DISCIPLINE</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <div class="app" id="app">
@@ -135,10 +135,150 @@
         </div>
       </section>
 
-      <section class="screen" id="screen-streaks" data-screen="streaks">
-        <div class="screen__inner">
-          <h1 class="screen__title">STREAKS</h1>
-          <p class="screen__text">Раздел в разработке</p>
+      <section class="screen screen--streaks" id="screen-streaks" data-screen="streaks">
+        <div class="screen__inner streaks">
+
+          <!-- Спрайт пламени для карточек (без дублирования id градиентов) -->
+          <svg class="streaks__sprite" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sfOuter" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFA21F" />
+                <stop offset="1" stop-color="#FF5A14" />
+              </linearGradient>
+              <linearGradient id="sfMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFCB45" />
+                <stop offset="1" stop-color="#FFA11F" />
+              </linearGradient>
+              <linearGradient id="sfInner" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFF4B8" />
+                <stop offset="1" stop-color="#FFDB6B" />
+              </linearGradient>
+              <symbol id="sf-flame" viewBox="0 0 240 300">
+                <path fill="url(#sfOuter)"
+                  d="M128 14 C136 58 196 92 206 170 C214 236 174 284 120 284
+                     C66 284 26 236 34 170 C38 138 54 114 70 96
+                     C72 118 80 130 92 134 C84 96 100 52 128 14 Z" />
+                <path fill="url(#sfMid)"
+                  d="M122 92 C128 124 168 148 172 190 C176 238 150 266 120 266
+                     C90 266 64 238 68 196 C70 170 86 156 98 140
+                     C100 156 108 164 116 164 C108 140 112 114 122 92 Z" />
+                <path fill="url(#sfInner)"
+                  d="M120 170 C126 190 146 202 146 230 C146 252 134 262 120 262
+                     C106 262 94 252 94 230 C94 204 112 192 120 170 Z" />
+              </symbol>
+            </defs>
+          </svg>
+
+          <!-- Заголовок + кнопка добавления -->
+          <div class="streaks__head">
+            <h1 class="screen__title">MY STREAKS</h1>
+            <button class="streaks__add" type="button" aria-label="Добавить новую серию">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Список серий -->
+          <div class="streaks__list">
+          <article class="streak-card" style="--i: 0;">
+            <div class="streak-card__top">
+              <div class="streak-card__flame" aria-hidden="true">
+                <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+              </div>
+              <div class="streak-card__info">
+                <h2 class="streak-card__name">20 Push-ups</h2>
+                <p class="streak-card__schedule">Every day</p>
+              </div>
+              <div class="streak-card__count">
+                <span class="streak-card__num">12</span>
+                <span class="streak-card__unit">DAYS</span>
+              </div>
+            </div>
+            <ul class="streak-card__days" aria-label="Расписание выполнения">
+              <li class="streak-card__day is-on" title="Понедельник">M</li>
+              <li class="streak-card__day is-on" title="Вторник">T</li>
+              <li class="streak-card__day is-on" title="Среда">W</li>
+              <li class="streak-card__day is-on" title="Четверг">T</li>
+              <li class="streak-card__day is-on" title="Пятница">F</li>
+              <li class="streak-card__day is-on" title="Суббота">S</li>
+              <li class="streak-card__day is-on" title="Воскресенье">S</li>
+            </ul>
+          </article>
+          <article class="streak-card" style="--i: 1;">
+            <div class="streak-card__top">
+              <div class="streak-card__flame" aria-hidden="true">
+                <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+              </div>
+              <div class="streak-card__info">
+                <h2 class="streak-card__name">English</h2>
+                <p class="streak-card__schedule">Mon · Wed · Fri</p>
+              </div>
+              <div class="streak-card__count">
+                <span class="streak-card__num">8</span>
+                <span class="streak-card__unit">DAYS</span>
+              </div>
+            </div>
+            <ul class="streak-card__days" aria-label="Расписание выполнения">
+              <li class="streak-card__day is-on" title="Понедельник">M</li>
+              <li class="streak-card__day" title="Вторник">T</li>
+              <li class="streak-card__day is-on" title="Среда">W</li>
+              <li class="streak-card__day" title="Четверг">T</li>
+              <li class="streak-card__day is-on" title="Пятница">F</li>
+              <li class="streak-card__day" title="Суббота">S</li>
+              <li class="streak-card__day" title="Воскресенье">S</li>
+            </ul>
+          </article>
+          <article class="streak-card" style="--i: 2;">
+            <div class="streak-card__top">
+              <div class="streak-card__flame" aria-hidden="true">
+                <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+              </div>
+              <div class="streak-card__info">
+                <h2 class="streak-card__name">No TikTok</h2>
+                <p class="streak-card__schedule">Every day</p>
+              </div>
+              <div class="streak-card__count">
+                <span class="streak-card__num">24</span>
+                <span class="streak-card__unit">DAYS</span>
+              </div>
+            </div>
+            <ul class="streak-card__days" aria-label="Расписание выполнения">
+              <li class="streak-card__day is-on" title="Понедельник">M</li>
+              <li class="streak-card__day is-on" title="Вторник">T</li>
+              <li class="streak-card__day is-on" title="Среда">W</li>
+              <li class="streak-card__day is-on" title="Четверг">T</li>
+              <li class="streak-card__day is-on" title="Пятница">F</li>
+              <li class="streak-card__day is-on" title="Суббота">S</li>
+              <li class="streak-card__day is-on" title="Воскресенье">S</li>
+            </ul>
+          </article>
+          <article class="streak-card" style="--i: 3;">
+            <div class="streak-card__top">
+              <div class="streak-card__flame" aria-hidden="true">
+                <svg viewBox="0 0 240 300" focusable="false"><use href="#sf-flame" /></svg>
+              </div>
+              <div class="streak-card__info">
+                <h2 class="streak-card__name">Reading</h2>
+                <p class="streak-card__schedule">Mon – Fri</p>
+              </div>
+              <div class="streak-card__count">
+                <span class="streak-card__num">5</span>
+                <span class="streak-card__unit">DAYS</span>
+              </div>
+            </div>
+            <ul class="streak-card__days" aria-label="Расписание выполнения">
+              <li class="streak-card__day is-on" title="Понедельник">M</li>
+              <li class="streak-card__day is-on" title="Вторник">T</li>
+              <li class="streak-card__day is-on" title="Среда">W</li>
+              <li class="streak-card__day is-on" title="Четверг">T</li>
+              <li class="streak-card__day is-on" title="Пятница">F</li>
+              <li class="streak-card__day" title="Суббота">S</li>
+              <li class="streak-card__day" title="Воскресенье">S</li>
+            </ul>
+          </article>
+          </div>
+
         </div>
       </section>
 
