@@ -1,6 +1,6 @@
 /* ==========================================================
    DISCIPLINE — базовая логика каркаса
-   Переключение экранов через нижнюю навигацию
+   Нижняя навигация, переключение экранов
    и вывод тестовой серии на экране HOME.
    ========================================================== */
 
@@ -15,15 +15,25 @@
     stats: "STATS"
   };
 
+  // Порядок вкладок: по нему определяется направление анимации
+  var ORDER = ["home", "planner", "streaks", "stats"];
+
   var DEFAULT_SCREEN = "home";
+
+  // Насколько сдвинут экран в начале анимации (px)
+  var ENTER_SHIFT = 28;
 
   /* ---------- Тестовые данные ---------- */
   // Временное значение. Позже серия будет приходить из механики серий.
   var TEST_STREAK_DAYS = 24;
 
+  /* ---------- Состояние ---------- */
+  var currentScreen = null;
+
   /* ---------- Элементы ---------- */
   var navItems = document.querySelectorAll(".nav-item");
   var screens = document.querySelectorAll(".screen");
+  var contentEl = document.getElementById("content");
   var screenTitle = document.getElementById("screenTitle");
   var streakCount = document.getElementById("streakCount");
   var streakUnit = document.getElementById("streakUnit");
@@ -39,13 +49,36 @@
   }
 
   /* ---------- Переключение экрана ---------- */
-  function showScreen(name) {
+  function showScreen(name, animate) {
     if (!SCREENS[name]) {
       name = DEFAULT_SCREEN;
     }
 
+    // Повторное нажатие на уже открытую вкладку ничего не делает
+    if (name === currentScreen) {
+      return name;
+    }
+
+    // Направление: вправо по порядку вкладок — экран въезжает справа
+    var dir = 1;
+    if (currentScreen !== null) {
+      dir = ORDER.indexOf(name) > ORDER.indexOf(currentScreen) ? 1 : -1;
+    }
+    if (contentEl) {
+      contentEl.style.setProperty("--enter-x", dir * ENTER_SHIFT + "px");
+    }
+
+    currentScreen = name;
+
+    var target = null;
+
     screens.forEach(function (screen) {
-      screen.classList.toggle("is-active", screen.dataset.screen === name);
+      var isTarget = screen.dataset.screen === name;
+      screen.classList.remove("is-entering");
+      screen.classList.toggle("is-active", isTarget);
+      if (isTarget) {
+        target = screen;
+      }
     });
 
     navItems.forEach(function (item) {
@@ -62,9 +95,14 @@
       screenTitle.textContent = SCREENS[name];
     }
 
-    var active = document.querySelector('.screen[data-screen="' + name + '"]');
-    if (active) {
-      active.scrollTop = 0;
+    if (target) {
+      target.scrollTop = 0;
+
+      // Плавное появление (не при первой загрузке)
+      if (animate) {
+        void target.offsetWidth; // перезапуск анимации
+        target.classList.add("is-entering");
+      }
     }
 
     return name;
@@ -74,7 +112,16 @@
   function initNavigation() {
     navItems.forEach(function (item) {
       item.addEventListener("click", function () {
-        showScreen(item.dataset.target);
+        showScreen(item.dataset.target, true);
+      });
+    });
+
+    // Убираем служебный класс анимации, когда она закончилась
+    screens.forEach(function (screen) {
+      screen.addEventListener("animationend", function (e) {
+        if (e.target === screen) {
+          screen.classList.remove("is-entering");
+        }
       });
     });
   }
@@ -82,6 +129,7 @@
   /* ---------- Capacitor (заготовка) ---------- */
   // Когда добавите Capacitor, здесь можно будет подключить:
   //  - кнопку «Назад» Android (App.addListener("backButton", ...))
+  //  - лёгкую вибрацию при переключении вкладок (Haptics)
   //  - StatusBar, SplashScreen и другие плагины
   function initPlatform() {
     var isNative =
@@ -97,7 +145,7 @@
     initPlatform();
     initNavigation();
     renderStreak(TEST_STREAK_DAYS);
-    showScreen(DEFAULT_SCREEN);
+    showScreen(DEFAULT_SCREEN, false);
   }
 
   if (document.readyState === "loading") {
