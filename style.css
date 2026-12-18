@@ -124,6 +124,7 @@ button {
 
 /* ---------- Контент ---------- */
 .app-content {
+  --enter-x: 0px; /* направление въезда экрана задаёт script.js */
   flex: 1 1 auto;
   position: relative;
   min-height: 0;
@@ -142,6 +143,24 @@ button {
 
 .screen.is-active {
   display: block;
+}
+
+/* Плавное появление экрана при переключении.
+   Класс is-entering добавляет script.js только при переходе между вкладками,
+   поэтому при первой загрузке анимации нет. */
+.screen.is-entering {
+  animation: screen-enter 0.3s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--enter-x, 0px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .screen__inner {
@@ -362,6 +381,7 @@ button {
 }
 
 .nav-item {
+  position: relative;
   flex: 1 1 0;
   display: flex;
   flex-direction: column;
@@ -370,7 +390,23 @@ button {
   gap: 4px;
   min-width: 0;
   color: var(--text-muted);
-  transition: color 0.15s ease;
+  transition: color 0.2s ease;
+}
+
+/* Индикатор активного раздела — тонкая оранжевая линия сверху */
+.nav-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(255, 106, 26, 0.6);
+  opacity: 0;
+  transform: translateX(-50%) scaleX(0.2);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
 .nav-item__icon {
@@ -381,6 +417,7 @@ button {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: transform 0.25s cubic-bezier(0.22, 0.8, 0.3, 1), filter 0.25s ease;
 }
 
 .nav-item__label {
@@ -393,8 +430,22 @@ button {
   color: var(--text-secondary);
 }
 
+.nav-item:active .nav-item__icon {
+  transform: scale(0.92);
+}
+
 .nav-item.is-active {
   color: var(--accent);
+}
+
+.nav-item.is-active::before {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1);
+}
+
+.nav-item.is-active .nav-item__icon {
+  transform: translateY(-1px) scale(1.08);
+  filter: drop-shadow(0 0 6px rgba(255, 106, 26, 0.45));
 }
 
 /* ---------- Планшеты (Xiaomi Pad 7 и подобные) ---------- */
@@ -431,6 +482,10 @@ button {
 
   .nav-item__label {
     font-size: 11px;
+  }
+
+  .nav-item::before {
+    width: 34px;
   }
 
   .fire {
@@ -516,5 +571,15 @@ button {
 
   .spark {
     display: none;
+  }
+
+  .screen.is-entering {
+    animation: none;
+  }
+
+  .nav-item,
+  .nav-item::before,
+  .nav-item__icon {
+    transition: none;
   }
 }
