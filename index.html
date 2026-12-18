@@ -32,11 +32,89 @@
       <section class="screen screen--home is-active" id="screen-home" data-screen="home">
         <div class="screen__inner home">
 
-          <!-- Огонь: свечение (CSS) + пламя и искры (Canvas) -->
-          <div class="fire" id="fire" aria-hidden="true">
-            <div class="fire__glow" id="fireGlow"></div>
-            <div class="fire__floor" id="fireFloor"></div>
-            <canvas class="fire__canvas" id="fireCanvas"></canvas>
+          <!-- Мультяшный огонь -->
+          <div class="fire" aria-hidden="true">
+            <div class="fire__glow"></div>
+            <div class="fire__floor"></div>
+
+            <svg class="fire__svg" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <defs>
+                <linearGradient id="gradOuter" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFA21F" />
+                  <stop offset="1" stop-color="#FF5A14" />
+                </linearGradient>
+                <linearGradient id="gradMid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFCB45" />
+                  <stop offset="1" stop-color="#FFA11F" />
+                </linearGradient>
+                <linearGradient id="gradInner" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFF4B8" />
+                  <stop offset="1" stop-color="#FFDB6B" />
+                </linearGradient>
+              </defs>
+
+              <!-- Всё пламя целиком (пружинит) -->
+              <g class="flame flame--body">
+
+                <!-- Внешний слой -->
+                <path
+                  fill="url(#gradOuter)"
+                  d="M128 14 C136 58 196 92 206 170 C214 236 174 284 120 284
+                     C66 284 26 236 34 170 C38 138 54 114 70 96
+                     C72 118 80 130 92 134 C84 96 100 52 128 14 Z"
+                />
+
+                <!-- Блик на внешнем слое -->
+                <path
+                  fill="#FFFFFF"
+                  opacity="0.28"
+                  d="M62 176 C60 196 66 214 78 228 C72 208 72 192 78 176
+                     C82 164 86 158 90 152 C74 156 64 164 62 176 Z"
+                />
+
+                <!-- Средний слой -->
+                <g class="flame flame--mid">
+                  <path
+                    fill="url(#gradMid)"
+                    d="M122 92 C128 124 168 148 172 190 C176 238 150 266 120 266
+                       C90 266 64 238 68 196 C70 170 86 156 98 140
+                       C100 156 108 164 116 164 C108 140 112 114 122 92 Z"
+                  />
+                </g>
+
+                <!-- Внутреннее светлое ядро -->
+                <g class="flame flame--core">
+                  <path
+                    fill="url(#gradInner)"
+                    d="M120 170 C126 190 146 202 146 230 C146 252 134 262 120 262
+                       C106 262 94 252 94 230 C94 204 112 192 120 170 Z"
+                  />
+                </g>
+
+              </g>
+
+              <!-- Искры-звёздочки -->
+              <g transform="translate(176 62)">
+                <path class="spark" style="--delay: 0s;"
+                  fill="#FFD35A"
+                  d="M0 -8 L2.4 -2.4 L8 0 L2.4 2.4 L0 8 L-2.4 2.4 L-8 0 L-2.4 -2.4 Z" />
+              </g>
+              <g transform="translate(52 104)">
+                <path class="spark" style="--delay: 0.9s;"
+                  fill="#FFB13B"
+                  d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8 Z" />
+              </g>
+              <g transform="translate(150 30)">
+                <path class="spark" style="--delay: 1.7s;"
+                  fill="#FFE08A"
+                  d="M0 -5 L1.5 -1.5 L5 0 L1.5 1.5 L0 5 L-1.5 1.5 L-5 0 L-1.5 -1.5 Z" />
+              </g>
+              <g transform="translate(206 120)">
+                <path class="spark" style="--delay: 2.3s;"
+                  fill="#FFB13B"
+                  d="M0 -5 L1.5 -1.5 L5 0 L1.5 1.5 L0 5 L-1.5 1.5 L-5 0 L-1.5 -1.5 Z" />
+              </g>
+            </svg>
           </div>
 
           <div class="streak">
